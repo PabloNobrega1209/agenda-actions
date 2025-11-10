@@ -1,0 +1,16 @@
+name: Release Workflow Agenda
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Exibir versão
+        run: echo "Executando release para a tag ${{ github.ref_name }}"
